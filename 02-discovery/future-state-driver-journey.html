@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future State Driver Journey — Velocity Field Experience</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .value-prop {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: #1e3a8a;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    /* Visual Timeline */
+    .timeline-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .timeline-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .timeline-step .step-num {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-step .step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-step .step-tag {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* 4-Stage List */
+    .stages-section {
+      margin-bottom: 2.25rem;
+    }
+
+    ol.stage-list {
+      list-style: none;
+      counter-reset: stage-counter;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    ol.stage-list > li {
+      counter-increment: stage-counter;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      background: #ffffff;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .stage-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stage-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    ul.stage-details {
+      list-style: disc;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    ul.stage-details li strong {
+      color: var(--ink);
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 0.2rem;
+    }
+
+    /* Competitive Advantages */
+    .advantages-section {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .advantages-section h2 {
+      color: var(--success);
+      margin-bottom: 0.75rem;
+    }
+
+    .advantages-section ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+      color: #064e3b;
+    }
+
+    @media (max-width: 720px) {
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1.5rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Product Strategy &bull; Future State Journey</div>
+      <h1>Future State Driver Journey: Velocity Field Experience</h1>
+      <div class="value-prop">
+        <strong>Value Proposition:</strong> Velocity gives frontline fleets the one-tap speed and offline reliability of a lean routing tool, paired with the real-time operational visibility and enterprise reporting leaders rely on—turning daily field execution into a fast, single source of truth.
+      </div>
+    </header>
+
+    <section class="timeline-section" aria-label="One-Page Visual Timeline">
+      <h2>One-Page Visual Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-step">
+          <span class="step-num">Stage 1</span>
+          <div class="step-title">Pre-Shift Launch</div>
+          <div class="step-tag">1-Tap Start &amp; Local Cache</div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">Stage 2</span>
+          <div class="step-title">En-Route &amp; Offline</div>
+          <div class="step-tag">Saved Pins &amp; Live Alerts</div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">Stage 3</span>
+          <div class="step-title">Doorstep Drop</div>
+          <div class="step-tag">1-Tap Swipe + Auto-POD</div>
+        </div>
+        <div class="timeline-step">
+          <span class="step-num">Stage 4</span>
+          <div class="step-title">Live Shift Sync</div>
+          <div class="step-tag">Instant Board Truth</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stages-section" aria-label="4-Stage Future State Journey">
+      <h2>4-Stage Future State Journey</h2>
+      <ol class="stage-list">
+        <li>
+          <div class="stage-header">
+            <span class="stage-badge">1</span>
+            <h3>Instant Shift Launch</h3>
+          </div>
+          <ul class="stage-details">
+            <li><strong>Stage Name:</strong> Instant Shift Launch</li>
+            <li><strong>User Action:</strong> Tap prominent "Start Route" on home screen <span class="arrow">&rarr;</span> Launch shift immediately without hunting through menus.</li>
+            <li><strong>Internal State:</strong> App pre-fetches and caches entire 40+ stop manifest locally <span class="arrow">&rarr;</span> Route survives crashes and dead zones.</li>
+            <li><strong>Pain Point Addressed:</strong> Buried "Start Route" action and morning paper-manifest printing <span class="arrow">&rarr;</span> Eliminates pre-shift prep delays.</li>
+          </ul>
+        </li>
+
+        <li>
+          <div class="stage-header">
+            <span class="stage-badge">2</span>
+            <h3>Resilient En-Route Navigation</h3>
+          </div>
+          <ul class="stage-details">
+            <li><strong>Stage Name:</strong> Resilient En-Route Navigation</li>
+            <li><strong>User Action:</strong> Follow cached route with saved loading-dock pins <span class="arrow">&rarr;</span> Drive smoothly without manual route overrides.</li>
+            <li><strong>Internal State:</strong> Push alerts update reassignments locally while offline persistence prevents crashes <span class="arrow">&rarr;</span> Zero mid-route stop loss.</li>
+            <li><strong>Pain Point Addressed:</strong> Android crashes over 40 stops and stale dispatch changes <span class="arrow">&rarr;</span> Prevents 20-minute recovery phone calls.</li>
+          </ul>
+        </li>
+
+        <li>
+          <div class="stage-header">
+            <span class="stage-badge">3</span>
+            <h3>One-Tap Doorstep Execution</h3>
+          </div>
+          <ul class="stage-details">
+            <li><strong>Stage Name:</strong> One-Tap Doorstep Execution</li>
+            <li><strong>User Action:</strong> Swipe "Delivered" one-handed and snap single POD photo <span class="arrow">&rarr;</span> Leave doorstep in seconds during rain.</li>
+            <li><strong>Internal State:</strong> App confirms local save immediately and queues background photo upload <span class="arrow">&rarr;</span> Eliminates silent upload failures.</li>
+            <li><strong>Pain Point Addressed:</strong> Three-screen delivery flow and ~35% POD upload failures <span class="arrow">&rarr;</span> Stops triple retakes and SMS workarounds.</li>
+          </ul>
+        </li>
+
+        <li>
+          <div class="stage-header">
+            <span class="stage-badge">4</span>
+            <h3>Automated Shift Reconciliation</h3>
+          </div>
+          <ul class="stage-details">
+            <li><strong>Stage Name:</strong> Automated Shift Reconciliation</li>
+            <li><strong>User Action:</strong> Tap "End Shift" once after final stop <span class="arrow">&rarr;</span> Finish workday without manual status reconciliation.</li>
+            <li><strong>Internal State:</strong> Real-time telemetry syncs all completions and PODs to dispatch <span class="arrow">&rarr;</span> Maintains trusted live operational board.</li>
+            <li><strong>Pain Point Addressed:</strong> 20–60 minute dashboard lags and off-platform WhatsApp tracking <span class="arrow">&rarr;</span> Protects enterprise reporting accuracy.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="advantages-section" aria-label="Competitive Advantages">
+      <h2>3 Competitive Advantages Over the Manual Workaround</h2>
+      <ul>
+        <li><strong>Doorstep Velocity Over Multi-App Juggling:</strong> Replaces texting dispatchers, cross-checking paper manifests, and triple-retaking photos with a single one-handed swipe and instant background upload queue.</li>
+        <li><strong>Zero-Data-Loss Resilience Over Fragile Backups:</strong> Replaces morning route screenshots and 20-minute crash-recovery phone calls with local manifest caching that keeps 40+ stop routes intact across rural dead zones.</li>
+        <li><strong>Automated Single Source of Truth Over WhatsApp Reconciliation:</strong> Replaces manual end-of-shift status reconciliation and stale dispatch boards with instant real-time telemetry that preserves enterprise reporting without extra driver effort.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
