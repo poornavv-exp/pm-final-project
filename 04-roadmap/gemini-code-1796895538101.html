@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteLogic Velocity — Product Roadmap</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+
+      /* Quadrant Badge Colors */
+      --qw-bg: #dcfce7;
+      --qw-ink: #166534;
+      --qw-border: #86efac;
+
+      --fi-bg: #fef3c7;
+      --fi-ink: #92400e;
+      --fi-border: #fcd34d;
+
+      --ts-bg: #fee2e2;
+      --ts-ink: #991b1b;
+      --ts-border: #fca5a5;
+
+      --mp-bg: #e0e7ff;
+      --mp-ink: #3730a3;
+      --mp-border: #a5b4fc;
+
+      /* Lane Accent Colors */
+      --lane-now: #2563eb;
+      --lane-next: #0d9488;
+      --lane-later: #64748b;
+      --lane-cut: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .meta-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-pill strong {
+      color: var(--ink);
+    }
+
+    /* Interactive Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-right: 0.35rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.85rem 0.45rem 2.1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface-muted);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    /* Roadmap Board */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .lane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lane.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .lane-header {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      position: relative;
+    }
+
+    .lane[data-lane="now"] .lane-header {
+      border-top: 4px solid var(--lane-now);
+    }
+
+    .lane[data-lane="next"] .lane-header {
+      border-top: 4px solid var(--lane-next);
+    }
+
+    .lane[data-lane="later"] .lane-header {
+      border-top: 4px solid var(--lane-later);
+    }
+
+    .lane-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+
+    .lane-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .lane-count {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .lane-subtitle {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .lane-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      min-height: 220px;
+    }
+
+    /* Feature Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      cursor: grab;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+      border-color: var(--border-strong);
+    }
+
+    .card:active {
+      cursor: grabbing;
+    }
+
+    .card.dragging {
+      opacity: 0.55;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .feature-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .quadrant-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-quick-win {
+      background: var(--qw-bg);
+      color: var(--qw-ink);
+      border-color: var(--qw-border);
+    }
+
+    .badge-fill-in {
+      background: var(--fi-bg);
+      color: var(--fi-ink);
+      border-color: var(--fi-border);
+    }
+
+    .badge-time-sinker {
+      background: var(--ts-bg);
+      color: var(--ts-ink);
+      border-color: var(--ts-border);
+    }
+
+    .badge-major-project {
+      background: var(--mp-bg);
+      color: var(--mp-ink);
+      border-color: var(--mp-border);
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+
+    .card-rationale {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      margin-top: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .move-actions {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .move-btn {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .move-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Cut List Section */
+    .cut-section {
+      background: var(--surface);
+      border: 1px solid #fecaca;
+      border-top: 4px solid var(--lane-cut);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .cut-section.drag-over {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .cut-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cut-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .cut-title-group h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .cut-subtitle {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .cut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+      min-height: 60px;
+    }
+
+    .cut-section .card {
+      background: #fffafa;
+      border-color: #fecaca;
+    }
+
+    .cut-section .card-title {
+      color: #7f1d1d;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    .lane-body:empty + .empty-state,
+    .empty-state.visible {
+      display: block;
+    }
+
+    .helper-hint {
+      margin-top: 1.25rem;
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 980px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0.5rem;
+      }
+      .toolbar, .move-actions, .helper-hint {
+        display: none !important;
+      }
+      .board {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-eyebrow">
+          <span class="brand-dot"></span>
+          RouteLogic Velocity • Product Roadmap
+        </div>
+        <h1>Prioritized Execution Plan</h1>
+      </div>
+      <div class="meta-pills">
+        <div class="meta-pill"><strong>Team:</strong> 2 Engineers + 1 Designer + 1 CS Lead</div>
+        <div class="meta-pill"><strong>Pilot Scope:</strong> 4 Weeks • 3 Accounts</div>
+      </div>
+    </header>
+
+    <!-- Interactive Filter & Search Bar -->
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filter by Quadrant">
+        <span class="filter-label">Quadrant:</span>
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="Quick Win">Quick Win</button>
+        <button class="filter-btn" data-filter="Fill-In">Fill-In</button>
+        <button class="filter-btn" data-filter="Time Sinker">Time Sinker</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search feature ID, title, or rationale..." aria-label="Search features" />
+      </div>
+    </div>
+
+    <!-- 3-Lane Roadmap Board -->
+    <main class="board">
+      <!-- NOW Lane -->
+      <section class="lane" data-lane="now">
+        <div class="lane-header">
+          <div class="lane-title-row">
+            <h2 class="lane-title">NOW</h2>
+            <span class="lane-count" id="count-now">0</span>
+          </div>
+          <div class="lane-subtitle">Pilot (4 weeks, 3 accounts)</div>
+        </div>
+        <div class="lane-body" id="lane-now"></div>
+        <div class="empty-state" id="empty-now">No features in NOW matching current filter.</div>
+      </section>
+
+      <!-- NEXT Lane -->
+      <section class="lane" data-lane="next">
+        <div class="lane-header">
+          <div class="lane-title-row">
+            <h2 class="lane-title">NEXT</h2>
+            <span class="lane-count" id="count-next">0</span>
+          </div>
+          <div class="lane-subtitle">GA Release (weeks 5–8)</div>
+        </div>
+        <div class="lane-body" id="lane-next"></div>
+        <div class="empty-state" id="empty-next">No features in NEXT matching current filter.</div>
+      </section>
+
+      <!-- LATER Lane -->
+      <section class="lane" data-lane="later">
+        <div class="lane-header">
+          <div class="lane-title-row">
+            <h2 class="lane-title">LATER</h2>
+            <span class="lane-count" id="count-later">0</span>
+          </div>
+          <div class="lane-subtitle">Backlog</div>
+        </div>
+        <div class="lane-body" id="lane-later"></div>
+        <div class="empty-state" id="empty-later">No features in LATER matching current filter.</div>
+      </section>
+    </main>
+
+    <!-- Cut List Section -->
+    <section class="cut-section" data-lane="cut" aria-label="Cut List">
+      <div class="cut-header">
+        <div class="cut-title-group">
+          <h2>Cut List</h2>
+          <span class="lane-count" id="count-cut">0</span>
+        </div>
+        <div class="cut-subtitle">Deprioritized items excluded from active roadmap</div>
+      </div>
+      <div class="cut-grid" id="lane-cut"></div>
+      <div class="empty-state" id="empty-cut">No items in Cut List matching current filter.</div>
+    </section>
+
+    <div class="helper-hint">
+      Tip: Drag and drop cards across lanes or use quick-move buttons to test roadmap scenarios.
+    </div>
+  </div>
+
+  <script>
+    const roadmapData = [
+      {
+        id: "B1",
+        title: "One-Click Compliance Checklist",
+        rationale: "Directly hits our Primary Metric by cutting ~14.6 min of compliance lag into a single-tap flow, protecting delivery accuracy without heavy backend rebuilds.",
+        quadrant: "Quick Win",
+        lane: "now"
+      },
+      {
+        id: "B2",
+        title: "Smart Daily Report Auto-Fill",
+        rationale: "Cuts end-of-shift friction and reduces off-platform SMS reporting for the driver, though AI pre-fill validation pushes effort to moderate for a 2-engineer team.",
+        quadrant: "Quick Win",
+        lane: "now"
+      },
+      {
+        id: "B3
