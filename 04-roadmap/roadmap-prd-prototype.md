@@ -1,24 +1,42 @@
-# Roadmap, PRD & Prototype (Module 4)
+# Feature Roadmap, Module 4 · RouteLogic Velocity
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 1 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Lab 2 PRD sprint lands in `prd-and-prototype.md`.)
+**Team:** 2 engineers + 1 designer + 1 CS lead
 
-## Your strategic anchors
-- **Persona (Module 2): who are you solving for?:** _(not filled in)_
-- **Primary success metric (Module 3): your leading indicator:** _(not filled in)_
-- **Moment of misery (Module 2): the specific friction blocking the goal:** _(not filled in)_
-- **Guardrail metric (Module 3): what must not drop or break:** _(not filled in)_
+## Strategic anchors
+- **Persona:** A veteran delivery driver executing high-volume daily routes in unpredictable, physically demanding field conditions.
+- **Primary metric:** Based on the slow deliveries attributed to the slowness in the log compliance checks I believe solving for the Compliance and Scheduling for drivers will result in faster deliveries as measured by a 10% change in CSAT for the frontline coworkers. I will protect core dispatch scores and will make a go/no-go decision after 6 months
+- **Moment of misery:** tanding at a doorstep in the rain with a package in one hand, forced to tap through three separate screens just to mark a stop delivered—while daily core actions like "Start Route" are buried two to three menu levels deep beneath unused feature bloat, and silent ~35% photo upload failures or mid-route crashes force them to text dispatchers and carry paper manifests instead.
+- **Guardrail:** accuracy of delivery
 
-## Scan the backlog & set a human baseline
-- **Your instinctive "quick wins" before touching the AI (2 to 3 feature IDs and why):** _(not filled in)_
+## Scoring
+| Feature | Value | Effort | Quadrant | Decision | Rationale |
+|---|---|---|---|---|---|
+| B1 One-Click Compliance Checklist | 5 | 2 | Quick Win | Now | Directly hits our Primary Metric by cutting ~14.6 min of compliance lag into a single-tap flow, protecting delivery accuracy without heavy backend rebuilds. |
+| B2 Smart Daily Report Auto-Fill | 4 | 2 | Quick Win | Now | Cuts end-of-shift friction and reduces off-platform SMS reporting for the driver, though AI pre-fill validation pushes effort to moderate for a 2-engineer team. |
+| B3 Shift Handoff Wizard | 3 | 2 | Fill-In | Now | Saves ~6.8 min/day during shift transitions, but addresses secondary handoff friction rather than the driver's doorstep Moment of Misery. |
+| B4 Mobile-First Coordinator Dashboard | 2 | 4 | Time Sinker | Now | Optimizes for the Coordinator rather than our Driver persona and consumes too much of our 2-engineer, 4-week budget. |
+| B5 Step Progress Indicator | 2 | 1 | Fill-In | Next | Cheap UI polish, but adding progress chrome risks visual bloat instead of collapsing the three-screen delivery flow into one tap. |
+| B6 Driver Alert Notifications | 5 | 2 | Quick Win | Now | Directly solves stale dispatch reassignments (BUG-2044) with low-effort push notifications, keeping the driver informed without extra screen taps. |
+| B7 Contextual AI ETA Display | 2 | 2 | Fill-In | Later | At 11% adoption, surfacing predictive ETAs adds screen noise for a one-handed driver in the rain without fixing core delivery speed or accuracy. |
+| B8 Fleet Analytics Manager View | 1 | 4 | Time Sinker | Later | Pure back-office/Sales eye candy that ignores frontline driver misery and violates our ruthless pilot scope. |
+| B9 Compliance Audit Trail Export | 1 | 3 | Time Sinker | Later | Serves regulatory/admin reporting rather than driver velocity or CSAT, making it dead weight for a 3-account field pilot. |
+| B10 In-App Coordinator Training | 1 | 3 | Time Sinker | Cut | Targets new Coordinators instead of veteran drivers, and our 1 CS lead can manually onboard 3 pilot accounts in 4 weeks. |
 
-## Audit, override & decide
-- **Where you overrode the AI (feature, old and new score, why):** _(not filled in)_
-- **Did the AI over-value a Sales or Engineering request your Module 2 interviews do not support?:** _(not filled in)_
-- **Did it underweight something your Module 3 cohort or funnel data strongly supports?:** _(not filled in)_
+## Roadmap
+### NOW, Pilot (4 weeks, 3 accounts)
+- **B1 One-Click Compliance Checklist**, Directly hits our Primary Metric by cutting ~14.6 min of compliance lag into a single-tap flow, protecting delivery accuracy without heavy backend rebuilds.
+- **B2 Smart Daily Report Auto-Fill**, Cuts end-of-shift friction and reduces off-platform SMS reporting for the driver, though AI pre-fill validation pushes effort to moderate for a 2-engineer team.
+- **B3 Shift Handoff Wizard**, Saves ~6.8 min/day during shift transitions, but addresses secondary handoff friction rather than the driver's doorstep Moment of Misery.
+- **B4 Mobile-First Coordinator Dashboard**, Optimizes for the Coordinator rather than our Driver persona and consumes too much of our 2-engineer, 4-week budget.
+- **B6 Driver Alert Notifications**, Directly solves stale dispatch reassignments (BUG-2044) with low-effort push notifications, keeping the driver informed without extra screen taps.
 
-## Generate your interactive roadmap
-- **Your "Now" lane: the 2 to 3 quick wins you will build first:** _(not filled in)_
-- **What you cut, and the "no" you are protecting the scope from:** _(not filled in)_
-- **Prototype or roadmap screenshot link:** _(not filled in)_
+### NEXT, GA Release (weeks 5-8)
+- **B5 Step Progress Indicator**, Cheap UI polish, but adding progress chrome risks visual bloat instead of collapsing the three-screen delivery flow into one tap.
+
+### LATER, backlog
+- **B7 Contextual AI ETA Display**, At 11% adoption, surfacing predictive ETAs adds screen noise for a one-handed driver in the rain without fixing core delivery speed or accuracy.
+- **B8 Fleet Analytics Manager View**, Pure back-office/Sales eye candy that ignores frontline driver misery and violates our ruthless pilot scope.
+- **B9 Compliance Audit Trail Export**, Serves regulatory/admin reporting rather than driver velocity or CSAT, making it dead weight for a 3-account field pilot.
+
+### ✂ Cut List
+- **B10 In-App Coordinator Training**, Targets new Coordinators instead of veteran drivers, and our 1 CS lead can manually onboard 3 pilot accounts in 4 weeks.
